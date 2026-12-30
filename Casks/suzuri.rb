@@ -3,11 +3,7 @@ cask "suzuri" do
   version "0.1.0"
   sha256 "362898614cc32732258794b2f11ea55a8e7e66f7ddb86c5ebceedbec672246eb"
 
-  url "https://api.github.com/repos/EkeMinusYou/suzuri/releases/assets/968705367",
-      header: [
-        "Accept: application/octet-stream",
-        "Authorization: Bearer #{ENV["HOMEBREW_GITHUB_API_TOKEN"]}",
-      ]
+  url "https://github.com/EkeMinusYou/suzuri/releases/download/v#{version}/Suzuri-#{version}-arm64.zip"
   name "Suzuri"
   desc "Local Japanese input method for Apple Silicon"
   homepage "https://github.com/EkeMinusYou/suzuri"
@@ -18,7 +14,6 @@ cask "suzuri" do
 
   depends_on arch: :arm64
   depends_on macos: :tahoe
-  container type: :zip
 
   input_method "Suzuri.app"
 end
